@@ -92,12 +92,3 @@ It does not perform full FHIR validation.
 | 19 | B | MedicationRequest shows a medication order, while MedicationAdministration records medication being given. | MedicationRequest=2, MedicationAdministration=0, MedicationStatement=0. |
 | 20 | C | A submitted claim amount does not mean the insurance company paid that amount. | Claim=35, ExplanationOfBenefit=35, Coverage=35. EOB submitted amount=$1202.80. |
 
-## One Real-World Issue Discovered
-
-While checking the FHIR file, I found two MedicationRequest
-resources but no MedicationAdministration resources.
-
-This means the medications were ordered, but I cannot
-confirm from this file whether they were actually given
-to the patient. We need to check the administration
-records before making that conclusion.
