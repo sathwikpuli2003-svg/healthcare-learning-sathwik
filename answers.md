@@ -92,3 +92,42 @@ It does not perform full FHIR validation.
 | 19 | B | MedicationRequest shows a medication order, while MedicationAdministration records medication being given. | MedicationRequest=2, MedicationAdministration=0, MedicationStatement=0. |
 | 20 | C | A submitted claim amount does not mean the insurance company paid that amount. | Claim=35, ExplanationOfBenefit=35, Coverage=35. EOB submitted amount=$1202.80. |
 
+
+## Part B — Synthea Practical Assignment
+
+### B1. Environment Details
+- Java version: OpenJDK 17.0.21.1
+- Git revision: Not available because I used the standalone Synthea JAR file.
+
+### B2. Patient Selection
+- Patient name: Harley673 Jakubowski832
+- Patient ID: 68b52839-4ea3-3436-bc45-7c9dc4050ce1
+- FHIR file: Harley673_Jakubowski832_68b52839-4ea3-3436-bc45-7c9dc4050ce1.json
+- C-CDA file: Harley673_Jakubowski832_68b52839-4ea3-3436-bc45-7c9dc4050ce1.xml
+- Both files contain the same patient identifier.
+
+### B3. Java Inspector Output
+
+FHIR resourceType occurrences:
+```
+{Bundle=1, CarePlan=3, CareTeam=3, Claim=35, Condition=39, Coverage=35, DiagnosticReport=75, DocumentReference=33, Encounter=33, ExplanationOfBenefit=35, Immunization=13, MedicationRequest=2, Observation=277, Patient=1, Procedure=54, Provenance=1, ServiceRequest=35}
+```
+
+C-CDA sections found: 11
+- Allergies
+- Medications
+- Diagnostic Results
+- Problems
+- Surgeries
+- Encounters
+- Vital Signs
+- Immunizations
+- Plan of Care
+- Imaging Studies
+- Social History
+
+### Inspector Limitation
+The program counts resource types and extracts XML section titles, but it does not validate the complete FHIR structure or clinical accuracy.
+
+### Real-world Issue Discovered
+The patient record contains two MedicationRequest resources but no MedicationAdministration resources. A medication order alone does not confirm that the patient received or consumed the medication.
